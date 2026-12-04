@@ -243,12 +243,6 @@ body::before {
   min-height: 8px;
 }
 
-.pipeline-step-email .pipeline-node {
-  color: #082f49;
-  background: linear-gradient(145deg, #7dd3fc, #38bdf8);
-  border-color: #0ea5e9;
-}
-
 .pipeline-step.is-active .pipeline-node {
   color: #042f2e;
   background: linear-gradient(145deg, #5eead4, #14b8a6);
@@ -497,10 +491,6 @@ button:disabled {
 
 .status-completed {
   background: var(--success);
-}
-
-.status-email {
-  background: #38bdf8;
 }
 
 .task-actions {

@@ -36,36 +36,8 @@
         <section class="pipeline" aria-label="Precheck pipeline">
           <div class="pipeline-head">
             <h2>Execution pipeline</h2>
-            <p class="panel-sub">Email prep first, then automation tasks in order.</p>
+            <p class="panel-sub">Automation tasks run in order.</p>
           </div>
-
-          <ol class="pipeline-track">
-            <li class="pipeline-step pipeline-step-email">
-              <div class="pipeline-spine" aria-hidden="true">
-                <span class="pipeline-node">E1</span>
-                <span class="pipeline-connector"></span>
-              </div>
-              <article class="pipeline-card task-card">
-                <div class="task-header">
-                  <div class="task-title-wrap">
-                    <div class="task-title-row">
-                      <span class="task-index">E1</span>
-                      <div class="task-title">CRM IGW Bounce</div>
-                    </div>
-                    <div class="task-purpose">Email NPE support to reboot CRM IGW Domain 1 servers.</div>
-                  </div>
-                  <div class="task-meta">
-                    <span class="status-pill status-email">Email</span>
-                  </div>
-                </div>
-                <div class="task-actions">
-                  <button id="btn-crm-email" class="primary primary-alt">Trigger Email</button>
-                </div>
-              </article>
-            </li>
-          </ol>
-
-          <div id="email-feedback" class="feedback pipeline-feedback"></div>
 
           <div class="pipeline-divider">
             <span>Automation tasks</span>

@@ -1,6 +1,4 @@
 const tasksRoot = document.getElementById("tasks-root");
-const emailFeedback = document.getElementById("email-feedback");
-const crmEmailButton = document.getElementById("btn-crm-email");
 
 function getApiBaseUrl() {
   const { protocol } = window.location;
@@ -2573,31 +2571,6 @@ function skipTask(taskId) {
     expanded: true
   });
 }
-
-async function triggerEmail(buttonEl, endpoint, label) {
-  const originalText = buttonEl.textContent;
-  buttonEl.disabled = true;
-  buttonEl.textContent = `${label} (Sending...)`;
-  emailFeedback.textContent = "";
-
-  try {
-    const response = await fetch(apiUrl(endpoint), { method: "POST" });
-    if (!response.ok) {
-      throw new Error(`Request failed with status ${response.status}`);
-    }
-    const result = await response.json();
-    emailFeedback.textContent = result.message || `${label} triggered successfully.`;
-  } catch (error) {
-    emailFeedback.textContent = `${label} failed: ${formatFetchFailureMessage(error)}`;
-  } finally {
-    buttonEl.disabled = false;
-    buttonEl.textContent = originalText;
-  }
-}
-
-crmEmailButton.addEventListener("click", () =>
-  triggerEmail(crmEmailButton, "/api/email/crm-igw-bounce", "CRM IGW Bounce")
-);
 
 renderTasks();
 void loadVtsServers();
